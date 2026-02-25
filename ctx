@@ -1,0 +1,43 @@
+#!/bin/bash
+# envy - JSON-based environment/config management CLI
+# Run this script to get context about the project
+
+cd "$(dirname "$0")"
+
+echo "=== envy v$(grep '^version' Cargo.toml | head -1 | cut -d'"' -f2) ==="
+echo "JSON-based environment/config management CLI in Rust"
+echo ""
+
+echo "USAGE:"
+echo "  envy get <section> [key...]     - Get value at path"
+echo "  envy keys <section> [key...]    - List keys at path"
+echo "  envy set <section> [key...] <value> - Set value at path"
+echo "  envy del <section> [key...]     - Delete value at path"
+echo "  envy find <pattern>             - Search for keys matching pattern"
+echo ""
+
+echo "SECTIONS:"
+echo "  local, secret, global, universal"
+echo ""
+
+echo "BUILD:"
+echo "  cargo build --release           - Build optimized binary"
+echo "  cargo build                     - Debug build (used by deploy.sh)"
+echo ""
+
+echo "DEPLOY:"
+echo "  ./deploy.sh                     - Copy debug binary to \$(which envy)"
+echo ""
+
+echo "STRUCTURE:"
+echo "  src/main.rs                     - Single-file implementation ($(wc -l < src/main.rs) lines)"
+echo "  Cargo.toml                      - Dependencies: serde, serde_json, dirs, clap, anyhow, regex"
+echo "  LICENSE.txt                     - CC0 1.0 (public domain)"
+echo ""
+
+echo "GIT STATUS:"
+git status --short 2>/dev/null || echo "  (not a git repo)"
+echo ""
+
+echo "RECENT COMMITS:"
+git log --oneline -5 2>/dev/null || echo "  (no git history)"
